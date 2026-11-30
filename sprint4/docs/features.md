@@ -182,7 +182,7 @@ Clasificación de módulos reutilizables (detalle y cambios en `architecture.md`
 
 ---
 
-## Trazabilidad final (estado al 24 nov 2026)
+## Trazabilidad final (estado al 29 nov 2026)
 
 Cada ítem de este documento con su estado y su evidencia. "Cumple" indica que la evidencia está en `results.md`; "Desviación" remite a `architecture.md`, sección 14.
 
@@ -200,7 +200,7 @@ Cada ítem de este documento con su estado y su evidencia. "Cumple" indica que l
 | 6, 8.1 a 8.4, 9.1 | 10 | Cumple | `arbiter` 8/8, `mmio_decoder` 7/7, `ram` 8/8, `control_registers` 10/10, banco del profesor 29/29 |
 | 7, 10, 10.1 a 10.3 | 11 | Cumple | `tb_top.py`: 64 y 16 384 píxeles, con y sin stalls; histograma e imagen exactos (`results.md`, 4 y 4.1) |
 | 9.2 | 3 | Desviación (fila 4) | Descartado |
-| 11.1 | 10 | Parcial | Colisiones validadas con cocotb y Verilator; sin Questa en Sprint 4 (fila 7) |
+| 11.1 | 10 | Cumple (fila 7) | Colisiones en cocotb y Verilator (TP-03, TP-12) y en Questa (TP-24: gana el Host, backpressure, la CPU conserva el bus; `results.md`, 3.2) |
 | 11.2 a 11.6 | 3, 5, 6 | Cumple | TP-12, TP-10, TP-18, TP-06 y lint de Verilator limpio |
 | 12, 12.1, 12.2 | 12 | Cumple | `stp_rv32i.stp`; capturas A y B y su análisis en `results.md`, 8, 8.1 y 8.2 |
 | 13 | 10 | Cumple | `testplan.md` |
@@ -208,7 +208,7 @@ Cada ítem de este documento con su estado y su evidencia. "Cumple" indica que l
 | 15.1 | defensa | Documentado | `architecture.md`, secciones 4 y 13 |
 | 15.2 | defensa | Desviación (fila 6) | Falla inyectada por el profesor en la defensa |
 | 16.1 a 16.3, 16.5 | gobernanza | Cumple | Ramas `feature/sprint4-*` hacia `dev`; Actions con 4 checks en verde en el PR #82 |
-| 16.6 | gobernanza | Parcial (fila 7) | Los `.do` de Questa existen desde Sprint 3; en Sprint 4 no se ejecutó Questa |
-| 16.4 | gobernanza | Cumple | 37 commits tocan `sprint4/` hasta `0f772ce` |
-| 16.7 | gobernanza | Parcial | Existen `v0.0.0-proj`, `v0.0.1-proj`, `v0.0.2-proj` y `v0.1.0-proj`; `v1.0.0-proj` es la etiqueta de la entrega (30 nov) |
+| 16.6 | gobernanza | Cumple | Cuatro scripts `run_*.do` en `sprint4/test/sv` (TP-23 a TP-26) que escriben transcript y `.wlf`; `parse_logs.py` resume los transcripts en `questa_test_summary.log` (`results.md`, 3.2) |
+| 16.4 | gobernanza | Cumple | 45 commits tocan `sprint4/` hasta `363b22f` |
+| 16.7 | gobernanza | Cumple | Etiquetas `v0.0.0-proj`, `v0.0.1-proj`, `v0.0.2-proj` y `v0.1.0-proj` de los avances; `v1.0.0-proj` es la etiqueta de la entrega y se asigna a `main` al integrar `dev` (30 nov) |
 | 16.8 a 16.10, 17.2, 17.3 | gobernanza | Cumple | `README.md`, gatekeeper y estructura de `sprint4/` (`architecture.md`, sección 11) |

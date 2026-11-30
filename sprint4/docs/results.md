@@ -1,11 +1,11 @@
 # Resultados de Verificación: Sprint 4 (Entrega final)
 
 **Proyecto:** CE3201 Taller de Diseño Digital, Grupo 7
-**Fecha:** 20 al 24 nov 2026
+**Fecha:** 20 al 26 nov 2026
 **Entrega:** final, tag `v1.0.0-proj` (30 nov 2026). El Avance 3 es `v0.1.0-proj` y el Avance 2 `v0.0.2-proj` (15 nov 2026)
 **Arquitectura:** ver `docs/architecture.md`
 **Plan de pruebas:** ver `docs/testplan.md`
-**Entorno de simulación:** Verilator 5.053 (devel), cocotb 2.1.0, Python 3.12, WSL. Las secciones 2 a 4 son de la corrida completa del 23 nov 2026 desde la raíz del repo (logs en `docs/evidencia/final/`, sección 3.1). La síntesis final (sección 6) es del 23 nov 2026 (Quartus 25.1std.0 Build 1129, con SignalTap). Las pruebas en la placa (sección 7) son del 22 al 24 nov 2026 (las fotos del 24 nov están en las secciones 7.1 a 7.3) y las capturas SignalTap (sección 8) son del 23 nov 2026 y su análisis cuantitativo (secciones 8.1 y 8.2) del 24 nov 2026.
+**Entorno de simulación:** Verilator 5.053 (devel), cocotb 2.1.0, Python 3.12, WSL. Las secciones 2 a 4 son de la corrida completa del 23 nov 2026 desde la raíz del repo (logs en `docs/evidencia/final/`, sección 3.1). La síntesis final (sección 6) es del 23 nov 2026 (Quartus 25.1std.0 Build 1129, con SignalTap). Las pruebas en la placa (sección 7) son del 22 al 24 nov 2026 (las fotos del 24 nov están en las secciones 7.1 a 7.3) y las capturas SignalTap (sección 8) son del 23 nov 2026 y su análisis cuantitativo (secciones 8.1 y 8.2) del 24 nov 2026. Las demostraciones en Questa 2025.2 (sección 3.2) son del 25 y 26 nov 2026.
 
 ---
 
@@ -29,7 +29,7 @@
 | Mapa de memoria y permisos (Tabla 2) en la placa | DE10-Standard | Cumple | Ejecutada el 22 nov |
 | Captura en hardware (TP-15) | SignalTap, 50 MHz | Capturas A (inicio) y B (fin) | Ejecutada el 23 nov |
 | Ciclos por instrucción contra el modelo de la FSM (TP-21, sección 8.2) | CSV de SignalTap + script | 1 499 de 1 499 instrucciones con los ciclos teóricos (4, 5, 6 y 8) | Analizada el 24 nov |
-| Demostraciones Questa (`sprint4/test/sv`, TP-23 a TP-26) | Questa 2025.2 | 0 errores en las cuatro corridas (sección 3.2) | Ejecutadas el 25 nov |
+| Demostraciones Questa (`sprint4/test/sv`, TP-23 a TP-26) | Questa 2025.2 | 0 errores en las cuatro corridas; TP-23 a TP-25 con `ALL_TESTS_PASSED` (69, 69 y 32 comprobaciones) (sección 3.2) | Ejecutadas el 25 y 26 nov |
 | Modelo de ciclos `T(N) = 3 920 + 83·N` contra cocotb (TP-22, secciones 4, 4.1 y 8.2) | Cocotb + SignalTap | 9 232 y 1 363 792 ciclos; los ~9 280 y ~1 363 840 observados son esos valores redondeados al múltiplo de 64 del sondeo | Analizada el 24 nov |
 
 
@@ -135,38 +135,41 @@ Se ejecutó cada suite desde la raíz del repo con `cd`, guardando los logs en `
 
 Fallos y avisos de la corrida, tal como salieron:
 
-- **Sprint 1, prueba 3.2 (inyección de X, Icarus):** no corre. `test_negative.py` hace `from cocotb.binary import BinaryValue` y cocotb 2.1.0 ya no tiene ese módulo (`ModuleNotFoundError: No module named 'cocotb.binary'`). Es incompatibilidad del test de Sprint 1 con la versión instalada de cocotb; no afecta al diseño de Sprint 4. No se corrigió en esta entrega. La evidencia de Sprint 1 es la de su propia entrega.
+- **Sprint 1, prueba 3.2 (inyección de X, Icarus):** no corre. `test_negative.py` hace `from cocotb.binary import BinaryValue` y cocotb 2.1.0 ya no tiene ese módulo (`ModuleNotFoundError: No module named 'cocotb.binary'`). Es incompatibilidad del test de Sprint 1 con la versión instalada de cocotb; no afecta al diseño de Sprint 4. La evidencia de Sprint 1 es la de su propia entrega.
 - **Primer intento del `arbiter` (`make all`):** `libcocotbvpi_verilator.so: cannot open shared object file` (Error 127, ignorado por el Makefile). El mismo `make` reconstruyó y la corrida siguiente pasó 8/8.
-- **Pruebas de Questa (`sprint*/test/sv`):** no se pueden correr en WSL. Las de Sprint 4 (demostraciones TP-23 a TP-26) se corrieron en Questa el 25 nov (sección 3.2). Las de sprints anteriores se conservan como evidencia local (`questa_test_summary.log`), que valida el gatekeeper.
+- **Pruebas de Questa (`sprint*/test/sv`):** no corren en WSL. Las de Sprint 4 (demostraciones TP-23 a TP-26) se ejecutaron en Questa el 25 y 26 nov (sección 3.2). Las de sprints anteriores conservan el transcript y el `questa_test_summary.log` de su propia entrega, que valida el gatekeeper.
 
 
-### 3.2 Demostraciones en Questa (`sprint4/test/sv`, 25 nov 2026)
+### 3.2 Demostraciones en Questa (`sprint4/test/sv`, 25 y 26 nov 2026)
 
-Se corrieron cuatro scripts `.do` en Questa 2025.2 desde `sprint4/test/sv`. Cada corrida genera un waveform `.wlf` y un transcript `.log`; `parse_logs.py` resume los transcripts en `questa_test_summary.log`, que es la evidencia que revisa el gatekeeper. Las cuatro terminaron con `Errors: 0`.
+Se corrieron cuatro scripts `.do` en Questa 2025.2 desde `sprint4/test/sv`: TP-26 el 25 nov (23:49) y TP-23 a TP-25 el 26 nov (14:44 a 14:47). Cada corrida escribe un transcript `.log` y un waveform `.wlf`. `parse_logs.py` resume los transcripts de TP-23 a TP-25 en `questa_test_summary.log` (`ERRORS=0`, `WARNINGS=0`, `ALL_TESTS_PASSED`), que es la evidencia que revisa el gatekeeper (exige `WARNINGS=0`). TP-26 no entra en ese resumen: su banco no imprime comprobaciones y su corrida tiene 2 warnings de herramienta.
 
-| TP | Módulo | Script | Waveform | Transcript | Errores | Warnings |
-|---|---|---|---|---|---|---|
-| TP-23 | `multicycle_rv_control_fsm` | `run_multicycle_rv_control_fsm.do` | `multicycle_rv_control_fsm.wlf` | `multicycle_rv_control_fsm_transcript.log` | 0 | 1 |
-| TP-24 | `arbiter` | `run_arbiter.do` | `arbiter.wlf` | `arbiter_transcript.log` | 0 | 1 |
-| TP-25 | `mmio_decoder` | `run_mmio_decoder.do` | `mmio_decoder.wlf` | `mmio_decoder_transcript.log` | 0 | 1 |
-| TP-26 | `multicycle_rv32i` con `firmware.hex` | `run_multicycle_rv32i_firmware.do` | `run_multicycle_rv32i_firmware.wlf` | `multicycle_rv32i_firmware_transcript.log` | 0 | 2 |
+| TP | Módulo | Script | Waveform | Transcript | Comprobaciones | Errores | Warnings |
+|---|---|---|---|---|---|---|---|
+| TP-23 | `multicycle_rv_control_fsm` | `run_multicycle_rv_control_fsm.do` | `multicycle_rv_control_fsm.wlf` | `multicycle_rv_control_fsm_transcript.log` | 69 | 0 | 0 (1 suprimido) |
+| TP-24 | `arbiter` | `run_arbiter.do` | `arbiter.wlf` | `arbiter_transcript.log` | 69 | 0 | 0 (1 suprimido) |
+| TP-25 | `mmio_decoder` | `run_mmio_decoder.do` | `mmio_decoder.wlf` | `mmio_decoder_transcript.log` | 32 | 0 | 0 (1 suprimido) |
+| TP-26 | `multicycle_rv32i` con `firmware.hex` | `run_multicycle_rv32i_firmware.do` | `multicycle_rv32i_firmware.wlf` | `multicycle_rv32i_firmware_transcript.log` | no tiene (solo muestra) | 0 | 2 |
 
-- Los warnings de TP-23, TP-24 y TP-25 son `vopt-10908`, que aparece porque el `vsim` usa `+acc`. Los dos de TP-26 son `vlog-13314` (puerto `alu_flags` con `-svinputport=relaxed`). Son avisos de herramienta, no fallos de las pruebas.
-- TP-26 muestra los primeros 4000 ciclos del firmware (`RUN_CYCLES = 4000`) para visualizarlos; no verifica el RV32I. TP-23 a TP-25 son demostraciones: el criterio es que la forma de onda sea la esperada y que no haya errores en el log.
+- **TP-23 a TP-25.** Cada banco imprime `TOTAL_CHECKS`, `ERRORS`, `WARNINGS` y `ALL_TESTS_PASSED`. El banco del árbitro recorre ocho escenarios: reset, escritura del Host solo, lectura de la CPU sola, ambos piden (gana el Host), backpressure del Host, la CPU conserva el bus mientras el Host pide, la CPU suelta el bus cuando baja `fsm_valid` y reset en medio de un acceso. El del decodificador MMIO también recorre ocho: reset, escrituras permitidas al Host, escrituras permitidas a la CPU, escrituras denegadas, lecturas de RAM, lectura de un registro MMIO, lectura sostenida y dirección no mapeada.
+- **Warnings.** En TP-23 a TP-25 el `vsim` termina con `Warnings: 0, Suppressed Warnings: 1`: el aviso suprimido es `vopt-10908` (optimizaciones desactivadas por `+acc`), que esos `.do` suprimen con `-suppress 10908`. El `.do` de TP-26 no lo suprime; sus dos warnings son `vopt-10908` y `vopt-13314`: el puerto `alu_flags` de `multicycle_rv_control_unit.sv` (línea 14) se declara sin `logic` ni `wire` y Questa lo toma como `var` por la opción `-svinputport=relaxed` (el compilador lo muestra también como `vlog-13314` al compilar ese archivo). Son avisos de herramienta, no fallos de las pruebas.
+- **FSM reconocidas.** `vopt-143` reconoce 1 FSM en `multicycle_rv_control_fsm` y 1 en `arbiter`; en `mmio_decoder` Questa no reconoce ninguna.
+- **TP-26.** Muestra los primeros 4000 ciclos del firmware (`RUN_CYCLES = 4000`, periodo de 10 ns; el `$finish` ocurre a los 40 025 ns) para visualizarlos. No verifica el RV32I: eso lo hacen TP-02, TP-13 y TP-17.
+- **Archivos.** El repositorio incluye los cuatro transcripts, los `.wlf` de TP-23 a TP-25 y la captura de la forma de onda de TP-26 (Waveform 4). El `.wlf` de TP-26 se regenera con `run_multicycle_rv32i_firmware.do`, que lo escribe como `multicycle_rv32i_firmware.wlf`.
 
 **Waveforms vistas en Questa**
 
 ![FSM de control en Questa](questa_waveforms_screenshots/multicycle_rv_control_fsm.png)
-Waveform 1: FSM de control en Questa. Se muestra el momento en que un stall termina hasta que sucede el handshake de data memory.
+Waveform 1 (TP-23): FSM de control en Questa. Se muestra el momento en que un stall termina hasta que sucede el handshake de data memory.
 
 ![árbitro en Questa](questa_waveforms_screenshots/arbiter.png)
-Waveform 2: árbitro en Questa. Se muestra el momento en que la FSM del árbitro pasa a Idle después de un handshake de mux_valid y subordinate_ready.
+Waveform 2 (TP-24): árbitro en Questa. Se muestra el momento en que la FSM del árbitro pasa a Idle después de un handshake de mux_valid y subordinate_ready.
 
 ![decodificador MMIO en Questa](questa_waveforms_screenshots/mmio_decoder.png)
-Waveform 3: decodificador MMIO en Questa. Se muestra el comportamiento de los chip selects (señales we, write enable) según la dirección actual. La primera en encenderse es la de instruction memory puesto que esta memoria incluye el inicio del rango de memoria mmio (la dirección 0.)
+Waveform 3 (TP-25): decodificador MMIO en Questa. Se muestra el comportamiento de los chip selects (señales we, write enable) según la dirección actual. La primera en encenderse es la de instruction memory puesto que esta memoria incluye el inicio del rango de memoria mmio (la dirección 0.)
 
 ![firmware en Questa, primeros 4000 ciclos](questa_waveforms_screenshots/run_multicycle_rv32i_firmware.png)
-Waveform 4: firmware en Questa. Se muestra el programa firmware en un ciclo en PC == {0x24, 0x28, 0x2C}.
+Waveform 4 (TP-26): firmware en Questa. Se muestra el programa firmware en un ciclo en PC == {0x24, 0x28, 0x2C}.
 Los estados mostrados 0 (FETCH) y 5 (Memory Write) tienen stall hasta que ocurren los handshakes de instruction_memory y data_memory, respectivamente.
 
 
@@ -287,7 +290,7 @@ Timing del 23 nov (todos los TNS en 0,000): setup `clk` 4,260 (85 °C), 4,468 (0
 
 La diferencia entre las dos columnas (+564 ALMs, +1 483 registros, +76 M10K, +622 592 bits) se reparte así: la instancia de SignalTap (`sld_signaltap`, 439,8 ALMs y 1 420 registros, más el crecimiento de `sld_hub`, +29,6 ALMs y +34 registros) explica 469,4 de los 564 ALMs y 1 454 de los 1 483 registros, y toda la diferencia de M10K y de bits (8K muestras × 76 bits = 622 592 bits = 76 bloques); los 94,6 ALMs y 29 registros restantes son variación del resto del diseño entre las dos compilaciones (RTL del 19 al 23 nov y empaquetado del fitter; ver `evidencia_atributos.md`, secciones 1.4.4 y 1.4.5). Los 3 256 registros del ajuste contra los 3 100 de la síntesis son 156 registros que el fitter duplica por enrutabilidad (123 en el banco de registros), igual al número de nodos "Duplicated" de la tabla "Fitter Netlist Optimizations" del `.fit.rpt`. Otros datos del fitter (23 nov): 389 de 4 191 LABs (9 %), 2 386 ALUT de lógica más 1 008 ALUT de enrutamiento, uso medio de interconexión 4,6 % (pico 43,1 %) y 2 242 560 bits de M10K ocupados (los 1 810 432 de la tabla son los bits usados). Advertencias: en el fitter solo `LogicLock` requiere licencia de pago (no se usa); en la síntesis, latch inferido sobre `i` en `rv_register_file.sv`, `tap_handshake_instr` asignado y nunca leído, y un aviso de conectividad de jerarquías. El Timing Analyzer no reporta advertencias. Flujo completo en 2 min 12 s (síntesis 29 s, fitter 1 min 26 s). El `top_level.sof` se generó el 23 nov 2026 16:00:29 (usercode/checksum `0x05610DE4`); los dos núcleos de SignalTap aparecen como `Licensed` en el reporte del ensamblador. La comparación con Sprint 3 y la elección de herramientas están en `docs/evidencia_atributos.md`.
 
-Archivos de la compilación del 23 nov en `docs/evidencia/final/`: `top_level.fit.rpt`, `.map.rpt`, `.flow.rpt`, `.sta.rpt`, `.fit.summary`, `.map.summary` y `.sta.summary`. Las tablas por módulo, la correlación con el RTL, el camino crítico (`cp_peor_camino.rpt`, `cp_20_peores.rpt`, `cp_hold_peor.rpt`, `cp_fmax.rpt`, los `cp_real_*.rpt` por grupo y los `cp_exc_*.rpt` con excepciones, del 24 nov, de la misma base de datos) y la comparación con las dos compilaciones de Sprint 3 están en `docs/evidencia_atributos.md`.
+Archivos de la compilación del 23 nov en `docs/evidencia/final/`: `top_level.fit.rpt`, `.map.rpt`, `.flow.rpt`, `.sta.rpt`, `.fit.summary`, `.map.summary` y `.sta.summary`. Las tablas por módulo, la correlación con el RTL, el camino crítico (`cp_peor_camino.rpt`, `cp_20_peores.rpt`, `cp_hold_peor.rpt`, `cp_fmax.rpt`, los `cp_real_*.rpt` por grupo y `cp_exc_peor_camino.rpt`, `cp_exc_5_peores.rpt` y `cp_exc_fmax.rpt` con excepciones, del 24 nov, de la misma base de datos) y la comparación con las dos compilaciones de Sprint 3 están en `docs/evidencia_atributos.md`.
 
 ---
 
@@ -386,7 +389,7 @@ Las dos coinciden con las dos primeras instrucciones de `firmware.hex` que muest
 - **Por qué LEDR[9] no se apaga.** LEDR[9] en las vistas de depuración es `step_mode`, que es SW[0] pasado por un sincronizador de 2 etapas; el reset lo pone en 0 y a los dos ciclos de soltar KEY[0] vuelve a copiar la posición del interruptor. No indica que el reset falló.
 - **Qué reinicia según el RTL.** `key_sync` activa `rst_n` de forma asíncrona y lo libera de forma síncrona. Con `rst_n = 0` se reinician: la FSM (a FETCH), el PC (a 0), los registros de control (`start`, `done`, THRESHOLD, LEDR y HEX), el banco de registros, los registros del datapath y la lógica del paso a paso. Por eso `busy = start && !done` pasa a 0, la CPU deja de pedir buses y los displays muestran 0 en la vista 00. En las vistas de depuración se vería PC = 0 y estado 0.
 - **Qué no reinicia según el RTL.** Las memorias (`ram.sv`) no tienen reset sobre sus arreglos: el firmware, la imagen, el histograma y la imagen de salida siguen en la RAM. Esto se deduce del código y no se verificó en la placa.
-- **No se verificó.** No se leyó `CTRL` por vJTAG después del reset para confirmar `start = 0`, ni se leyó la RAM para confirmar que el firmware sigue cargado.
+- **Alcance de la prueba.** La prueba observa el estado visible (HEX y LEDR); `CTRL` (`start = 0`) y la permanencia del firmware en la RAM se deducen del RTL y no se leyeron por vJTAG.
 
 ---
 
@@ -565,7 +568,7 @@ Con `enable = 0` los 29 casos terminan en timeout a 300 ciclos y ninguna instruc
 - **Lo que el paso a paso no demuestra.** Solo se fotografiaron las dos primeras instrucciones (ambas `lui`); las secuencias de `sw` (0 → 1 → 2 → 5) y de `lw` con espera de `ready` se observaron el 22 nov sin fotos en el repositorio. Tampoco prueba la velocidad: en paso a paso un estado de 2 ciclos (FETCH) cuesta una pulsación igual que uno de 1 ciclo. Las fotos son de un teléfono con poca luz y los estados se leen por la posición de los LEDR.
 - **Modo libre con fotos (sección 7.2).** `done = 1`, `busy = 0`, PC = 0x84 e instrucción `0x005A2223` (`sw t0, 4(s4)` a STATUS) son la huella de una ejecución completa con el firmware real: el PC no avanza más allá del `sw`, la CPU quedó congelada, y HEX = `0x4000` = 16384 confirma que el firmware recorrió todos los píxeles. Los tres métodos coinciden en el final: la simulación (`STATUS = 0b10` y `HEX = N`, sección 4), SignalTap (captura B) y las fotos. La foto no prueba por sí sola que el histograma y la imagen sean correctos: eso lo comprueba la comparación del script contra el modelo Python (filas 2 y 3 de la tabla de la sección 7, 22 y 23 nov).
 - **Log de la corrida del 24 nov.** La salida de la sesión de las fotos no se guardó. Se repitió la corrida en modo libre (SW[0] = 0, misma imagen `Kingsoul.jpg`) con la salida guardada en `docs/evidencia/pixel_image_app_24nov.log` (16 755 líneas, casi todas respuestas `INFO` de vJTAG). Termina con `Imagen de salida: 16384/16384 en 17.4s`, `Histograma: 256/256 en 0.3s` y `OK: histograma e imagen binarizada coinciden con lo esperado.`, sin `AVISO`. Es una corrida posterior a las fotos, no la misma, pero usa el mismo firmware e imagen. Que la CPU terminó en las fotos se prueba por el estado de la placa (`done` y PC 0x84).
-- **Fallo del servidor.** Dos errores `JTAG server rejected write: ERROR` se resolvieron reiniciando `jtag_server.tcl`. No se investigó la causa; no afectó a ningún resultado (cada corrida se repitió completa).
+- **Fallo del servidor.** Dos errores `JTAG server rejected write: ERROR` se resolvieron reiniciando `jtag_server.tcl` y no afectaron a ningún resultado (cada corrida se repitió completa).
 
 ### 9.8 SignalTap (sección 8)
 
@@ -590,7 +593,7 @@ Con `enable = 0` los 29 casos terminan en timeout a 300 ciclos y ninguna instruc
 
 - Sprint 0 (2/2), Sprint 1 (6/6 y 5/6) y Sprint 2 (todas) pasan con el entorno actual. El SKIP de Sprint 1 con WIDTH=32 es por diseño: `test_table2_constants` solo aplica con WIDTH=8.
 - **Sprint 1, prueba 3.2.** No corre por una incompatibilidad del test con cocotb 2.1.0 (`cocotb.binary`). Es un problema del entorno y del test, no del RTL; se documenta y no se oculta. Consecuencia: la inyección de `X` de Sprint 1 no se repitió en esta entrega y queda respaldada solo por su evidencia original.
-- **Sprint 3.** El log no trae líneas `TESTS=`, por lo que no se usa como evidencia de esta entrega; no se investigó la causa.
+- **Sprint 3.** El log no trae líneas `TESTS=`, por lo que no se usa como evidencia de esta entrega; la evidencia de Sprint 3 es la de su propia entrega.
 - **Primer intento del `arbiter`.** El error de `libcocotbvpi_verilator.so` es de la ruta de librerías de esa primera invocación; el `make` siguiente corrió el mismo diseño y pasó 8/8.
 
 ### 9.10 Cumplimiento de los criterios del enunciado
@@ -616,14 +619,14 @@ Con `enable = 0` los 29 casos terminan en timeout a 300 ciclos y ninguna instruc
 - **Imagen de simulación.** Es aleatoria con semilla fija y un único umbral (100); en la placa se usó una imagen real de 128×128 con cuatro umbrales, de modo que la cobertura se complementa. No se probó una imagen de otro tamaño ni otra distribución de histograma (por ejemplo todos los píxeles iguales).
 - **Una sola placa y una sola sesión.** Los resultados en hardware son de una DE10-Standard y no se repitieron en otra; la Fmax es del modelo de timing de Quartus, no una medición a distintas temperaturas.
 - **Mediciones de ciclos.** Se obtienen revisando `done` cada 64 ciclos (±64), y la velocidad en la placa es un cálculo a partir de la simulación; no se midió con un contador de hardware. El modelo exacto de la sección 8.2 se validó contra SignalTap en 1 499 instrucciones, no contra la duración total en la placa.
-- **Ruta de tiempo agotado.** `pixel_image_app.py` rellena de blanco los píxeles sin procesar si se agota el tiempo (commit e828fc3); esta entrega no tiene una corrida de la placa que ejercite esa ruta.
+- **Ruta de tiempo agotado.** `pixel_image_app.py` rellena de blanco los píxeles sin procesar si se agota el tiempo (commit e828fc3). Las corridas de esta entrega (TP-16 y el log del 24 nov) terminan con `done` y `OK`, así que no pasan por esa ruta.
 - **Cobertura de pruebas.** No hay prueba automática del congelamiento a media transacción (`read_data_reg`), del valor de enlace de `jal`/`jalr`, ni de que la CPU no pueda escribir CTRL/THRESHOLD en la placa; quedan cubiertas por análisis y por el resultado correcto de la ejecución completa.
 - **Comparación con Sprint 3.** La procedencia de los reportes de Sprint 3 se resolvió con sus fechas internas y con `git log`: son dos compilaciones (25 oct sin SignalTap, 26 oct con SignalTap) y se comparan por parejas (9.6). El tiempo de Sprint 3 no se midió: solo hay una cota teórica de 6 ciclos por píxel (9.5).
 - **Evidencia fotográfica.** Las fotos del 24 nov son de un teléfono con poca luz; los estados se leen por la posición de los LEDR y en la foto 01 (reset en paso a paso) el estado de LEDR[9] se toma de lo observado en la placa, porque con esa luz no se distingue bien. Solo se fotografiaron dos instrucciones en paso a paso y el estado final en modo libre. La salida de la sesión de las fotos no se guardó; hay un log de una corrida posterior en modo libre (9.7).
 
 ### 9.12 Conclusión
 
-El procesador RV32I multiciclo cumple los criterios verificables: pasa las 29 pruebas y los 2 programas del profesor, las pruebas unitarias y de sistema (con la imagen completa y con colisiones), y produce el histograma y la imagen binarizada exactos en la placa con cuatro umbrales. Cuesta 54,1 % más ALMs y 17,2 % menos Fmax que el acelerador de Sprint 3 (compilaciones sin SignalTap), pero cumple los 50 MHz con 34,7 % de margen (27 % con SignalTap) y permite cambiar el algoritmo sin resintetizar; su límite de velocidad en la práctica es el JTAG del Host y no la CPU. SignalTap confirma en hardware la secuencia de estados, el PC, las instrucciones, la latencia de 2 ciclos del FETCH, los 4, 5, 6 y 8 ciclos de las 1 499 instrucciones capturadas (todas iguales a la teoría), los 83 ciclos por píxel y el apagado de la CPU al marcar `done`. Las fotos de la placa del 24 nov (paso a paso, modo libre y reset) coinciden con esas mismas instrucciones, estados y valores finales, de modo que simulación, SignalTap y placa cuentan la misma historia. Las limitaciones y amenazas a la validez están en 9.11 y en la sección 10.
+El procesador RV32I multiciclo cumple los criterios verificables: pasa las 29 pruebas y los 2 programas del profesor, las pruebas unitarias y de sistema (con la imagen completa y con colisiones), las demostraciones en Questa sin errores, y produce el histograma y la imagen binarizada exactos en la placa con cuatro umbrales. Cuesta 54,1 % más ALMs y 17,2 % menos Fmax que el acelerador de Sprint 3 (compilaciones sin SignalTap), pero cumple los 50 MHz con 34,7 % de margen (27 % con SignalTap) y permite cambiar el algoritmo sin resintetizar; su límite de velocidad en la práctica es el JTAG del Host y no la CPU. SignalTap confirma en hardware la secuencia de estados, el PC, las instrucciones, la latencia de 2 ciclos del FETCH, los 4, 5, 6 y 8 ciclos de las 1 499 instrucciones capturadas (todas iguales a la teoría), los 83 ciclos por píxel y el apagado de la CPU al marcar `done`. Las fotos de la placa del 24 nov (paso a paso, modo libre y reset) coinciden con esas mismas instrucciones, estados y valores finales, de modo que simulación, SignalTap y placa cuentan la misma historia. Las limitaciones y amenazas a la validez están en 9.11 y en la sección 10.
 
 ---
 
@@ -631,11 +634,11 @@ El procesador RV32I multiciclo cumple los criterios verificables: pasa las 29 pr
 
 | Tema | Detalle |
 |---|---|
-| Ejecución de GitHub Actions en verde | Hecho para el PR #82 a `dev` (4 checks en verde: detect-changes, open-source-verification, repo-artifact-validation y style-check): https://github.com/itsbybp/group7_ce3201_s2_g1_2026/actions/runs/45310486302 |
-| Pruebas Questa (`test/sv`) | Demostraciones de Sprint 4 corridas el 25 nov, con 0 errores (sección 3.2); las de sprints anteriores, por evidencia local |
+| Ejecución de GitHub Actions en verde | Hecho para el PR #82 a `dev` (4 checks en verde: detect-changes, open-source-verification, repo-artifact-validation y style-check): https://github.com/itsbybp/group7_ce3201_s2_g1_2026/pull/82/checks |
+| Pruebas Questa (`test/sv`) | Demostraciones de Sprint 4 corridas el 25 y 26 nov, con 0 errores (sección 3.2); las de sprints anteriores conservan la evidencia de su propia entrega |
 | Sprint 1, prueba 3.2 | Rota por `cocotb.binary` en cocotb 2.1.0 (sección 3.1) |
 | Sprint 3, log cocotb | Sin línea `TESTS=` |
 | Reset (KEY[0]) | Hecho el 24 nov (sección 7.3) |
 | Log de `pixel_image_app.py` del 24 nov | Hecho: `docs/evidencia/pixel_image_app_24nov.log` (corrida en modo libre, termina con `OK`) |
-| Falla inyectada y captura SignalTap | No se hizo ensayo propio. La falla la inyecta el profesor en la defensa (enunciado, secciones 7 y 8) y no es un entregable; para diagnosticarla se cuenta con las capturas A y B, la tabla de ciclos por instrucción (8.2) y el modo paso a paso (7.1) |
+| Falla inyectada y captura SignalTap | La falla la inyecta el profesor en la defensa (enunciado, secciones 7 y 8) y no es un entregable; para diagnosticarla se cuenta con las capturas A y B, la tabla de ciclos por instrucción (8.2) y el modo paso a paso (7.1) |
 | Defensa (2 al 5 dic) | Diagnóstico individual con SignalTap |

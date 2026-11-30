@@ -284,6 +284,7 @@ En modo libre, al terminar la ejecución, las vistas muestran el estado final: P
 | `ram.sv` | Sprint 3 | Modificado | Cuatro memorias (instrucciones, entrada, salida, histograma); segundo puerto de lectura para el bus de instrucciones con `imem_ready` |
 | `rv_register_file.sv` | Nuevo | Banco x0–x31 interno del procesador (sin x0 instanciado) | Ya no es un periférico MMIO como en Sprint 3 |
 | `multicycle_rv32i.sv`, `multicycle_rv_control_unit.sv`, `multicycle_rv_control_fsm.sv`, `alu_decoder.sv`, `immediate_decoder.sv` | Nuevo | Procesador RV32I multiciclo | — |
+| `multicycle_rv_opcodes_pkg.sv`, `multicycle_rv_immediate_types_pkg.sv` | Nuevo | Paquetes del procesador | `multicycle_rv_opcodes_pkg` enumera los ocho opcodes que distingue la FSM desde DECODE (R, I, carga, S, B, J, `jalr` y `lui`) y lo usan `multicycle_rv32i`, `multicycle_rv_control_fsm`, `multicycle_rv_control_unit` e `immediate_decoder`; `multicycle_rv_immediate_types_pkg.sv` declara el paquete `multicycle_rv_instruction_formats_pkg` con los formatos R, I, S, B, U y J |
 | `rv32i_top.sv`, `top_level.sv` | Nuevo | Integración y top de placa | `rv32i_top`: filtro de rango del bus de instrucciones (`imem_in_range`, `imem_in_range_q`, `ram_imem_rdata`): fuera de 0x00000–0x01FFF la CPU lee 0 |
 
 ---
@@ -300,7 +301,8 @@ xxd -e -c4 firmware.bin | awk '{print $2}' > firmware.hex
 
   Solo `firmware.s` y `firmware.hex` se versionan.
 - **CI.** El gatekeeper, en cada PR que toque `sprint4`, ejecuta `make -C sprint4/test/cocotb` (pruebas unitarias y de sistema) y las pruebas del profesor en `sprint4/test/rv32i_cocotb`: `make test_cpu` y `make test_programs`, ambas con `SV_FILELIST=files.f TOPLEVEL=rv32i_cpu` (sin esos parámetros el Makefile compila el mock del profesor). Si cualquier `make` falla, el job falla. El `Dockerfile` instala `pytest-html`, que usa el dashboard de `test_cpu`. La evidencia de las corridas locales se guarda en `docs/evidencia/`.
-- **Estructura de `sprint4/`.** `src/`, `test/cocotb/` (unitarias y sistema), `test/rv32i_cocotb/` (repo del profesor con los wrappers `rv32i_cpu*.sv`), `firmware/`, `scripts/`, `quartus/` y `docs/`. Los cambios a la estructura se documentan en `README.md`.
+- **Estructura de `sprint4/`.** `src/`, `test/cocotb/` (unitarias y sistema), `test/rv32i_cocotb/` (repo del profesor con los wrappers `rv32i_cpu*.sv`), `test/sv/` (demostraciones en Questa: bancos `tb_*.sv`, scripts `.do`, transcripts, `.wlf` y `questa_test_summary.log`), `firmware/`, `scripts/`, `quartus/` y `docs/`. Los cambios a la estructura se documentan en `README.md`.
+- **Proyecto de Quartus.** `sprint4/quartus/top_level.qsf`: Cyclone V `5CSXFC6D6F31C6`, entidad `top_level`, Quartus 25.1std.0 Lite, restricciones de `sprint3/sdc/timing_constraints.sdc` y `ENABLE_SIGNALTAP ON` con `stp_rv32i.stp`. Compila los dos paquetes y los 12 módulos de `sprint4/src`, más la ALU y su paquete, `decoder_4x16` y `seven_segment_adapter` (Sprint 1), `key_sync` (Sprint 2) y `vjtag_interface` (Sprint 3).
 
 ---
 
@@ -369,8 +371,8 @@ Cada fila da la decisión (y la alternativa descartada), el fundamento de diseñ
 | 3 | `features.md` 1.2 (avanzar por reloj o por pulso) | El pulso de KEY[1] dura un ciclo, pero no avanza un ciclo de reloj: la CPU corre hasta que cambia `cpu_state` | Decisión 13: un ciclo no completa FETCH ni un handshake de datos | Un paso es un estado visible (fotos de `results.md`, 7.1) |
 | 4 | `features.md` 9.2 (módulo que une los buses) | Descartado | Contradice el AC 3 (dos buses independientes); sección 6 | Ninguno |
 | 5 | `features.md` 4.3 ("lo primero debe ser `STATUS[1] = 0`") | El firmware carga primero las cinco bases con `lui` y su primera escritura es `STATUS = 1` (bit 1 en 0) | `done` ya se limpia mientras `start = 0` (sección 8); el bit 0 escrito se ignora porque `busy` se calcula en hardware | Ninguno |
-| 6 | `features.md` 15.2 y enunciado, secciones 7 y 8 (falla inyectada) | No hay ensayo propio de una falla inyectada | La falla la inyecta el profesor en la defensa; no es un entregable del AC 12 | Quedan las capturas A y B y la tabla de ciclos por instrucción (`results.md`, 8.2) para diagnosticarla |
-| 7 | AC 10 y `features.md` 11.1 (Questa y Cocotb) | Sprint 4 se verifica con Verilator y cocotb | Questa no corre en WSL | Las pruebas corren con Verilator y cocotb; las suites de Questa de Sprint 3 se conservan |
+| 6 | `features.md` 15.2 y enunciado, secciones 7 y 8 (falla inyectada) | La falla la aplica el profesor en la defensa; el proyecto no incluye una falla propia | No es un entregable del AC 12 | Para diagnosticarla se cuenta con las capturas A y B, la tabla de ciclos por instrucción (`results.md`, 8.2) y el modo paso a paso (`results.md`, 7.1) |
+| 7 | AC 10 y `features.md` 11.1 (Questa y Cocotb) | Las pruebas con criterio de aceptación automático corren con Verilator y cocotb; Questa 2025.2 se usa en cuatro demostraciones con forma de onda (TP-23 a TP-26) | Questa no corre en el WSL del equipo ni en el CI; se ejecuta aparte y se versionan sus transcripts, los `.wlf` y `questa_test_summary.log` en `sprint4/test/sv` | Los escenarios de colisión se verifican en cocotb (TP-03, TP-12) y en Questa (TP-24: gana el Host, backpressure, la CPU conserva el bus); las formas de onda están en `results.md`, 3.2 |
 
 ---
 
@@ -378,7 +380,7 @@ Cada fila da la decisión (y la alternativa descartada), el fundamento de diseñ
 
 ## 15. Estado final
 
-Hecho: CPU verificada con el repo del profesor (29/29 y programas 2/2), sistema completo en simulación (64 y 16384 píxeles) y en la placa con carga por vJTAG, modo paso a paso y SignalTap. Los resultados están en `results.md` y el plan en `testplan.md`.
+Hecho: CPU verificada con el repo del profesor (29/29 y programas 2/2), sistema completo en simulación (64 y 16384 píxeles) y en la placa con carga por vJTAG, modo paso a paso y SignalTap, y formas de onda de la FSM, el árbitro, el decodificador MMIO y el firmware en Questa (TP-23 a TP-26). Los resultados están en `results.md` y el plan en `testplan.md`.
 
 Actions en verde en el PR #82 (https://github.com/itsbybp/group7_ce3201_s2_g1_2026/pull/82/checks). El bus de instrucciones es independiente y solo el de datos pasa por el árbitro (sección 6).
 
