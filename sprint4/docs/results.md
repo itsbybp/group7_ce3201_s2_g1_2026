@@ -449,7 +449,7 @@ Zoom de 0 a 28 muestras: se ven los estados 0, 1, 8 y 7 repetidos, el PC avanzan
 | Salto condicional | `bne` | 0-0-1-10 | 2 + 1 + BEQ 1 = 4 | 4 | 65 + 87 = 152 | 152 / 152 |
 | Almacenamiento | `sw` | 0-0-1-2-5-5 | 2 + 1 + MEM_ADR 1 + MEM_WRITE 2 = 6 | 6 | 66 + 260 = 326 | 326 / 326 |
 | Carga | `lw` | 0-0-1-2-3-3-3-4 | 2 + 1 + MEM_ADR 1 + MEM_READ 3 + MEM_WB 1 = 8 | 8 | 0 + 172 = 172 | 172 / 172 |
-| `jal`, `jalr` | ninguna (el firmware solo tiene `j halt`, que nunca se busca) | 0-0-1-9-7 (deducido del RTL) | 2 + 1 + JAL 1 + ALU_WB 1 = 5 | no observado | 0 | n/a |
+| `jal`, `jalr` | ninguna (el firmware solo tiene `j halt`, que nunca se busca) | 0-0-1-9-7 (según el RTL) | 2 + 1 + JAL 1 + ALU_WB 1 = 5 | no observado | 0 | n/a |
 | **Total** | | | | | **1 499** | **1 499 / 1 499** |
 
 El conteo por clase y por captura está en la columna "Instrucciones en A + B" de la tabla anterior. Las 1 499 son las instrucciones completas de ambas capturas (204 en A y 1 295 en B). No hubo ninguna instrucción con una duración distinta de la teórica.
