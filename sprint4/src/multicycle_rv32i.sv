@@ -310,8 +310,8 @@ module multicycle_rv32i
     alu_param #(.WIDTH(32)) rv32i_alu
     (
         .code   (alu_control),
-        .a      (alu_operand_a),
-        .b      (alu_operand_b_shifts),
+        .a      (alu_operand_b_shifts),
+        .b      (alu_operand_a),
         .result (alu_result_wo_slt),
         .flags  (alu_flags)
     );
